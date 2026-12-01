@@ -2,6 +2,7 @@ package org.springframework.samples.petclinic.test.e2e.api;
 
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
+import io.qameta.allure.Issue;
 import io.qameta.allure.Story;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -27,7 +28,8 @@ public class KnownDefectsE2ETest extends BaseE2ETest {
 
     @Test
     @Story("Visit to a missing pet")
-    @DisplayName("Adding a visit to a pet that does not exist returns 404, not 500")
+    @Issue("https://github.com/igreukrnet/petclinic/issues/4")
+    @DisplayName("Issue #4: adding a visit to a pet that does not exist returns 404, not 500")
     void shouldReturn404WhenVisitIsAddedToMissingPet() {
         int ownerId = createOwnerViaApi(TestDataGenerator.generateOwnerRequest());
 
@@ -37,7 +39,8 @@ public class KnownDefectsE2ETest extends BaseE2ETest {
 
     @Test
     @Story("Pet with unknown type")
-    @DisplayName("Adding a pet with a type that does not exist returns 400 and creates no pet")
+    @Issue("https://github.com/igreukrnet/petclinic/issues/5")
+    @DisplayName("Issue #5: adding a pet with a type that does not exist returns 400 and creates no pet")
     void shouldRejectPetWithUnknownTypeAndCreateNothing() {
         int ownerId = createOwnerViaApi(TestDataGenerator.generateOwnerRequest());
 

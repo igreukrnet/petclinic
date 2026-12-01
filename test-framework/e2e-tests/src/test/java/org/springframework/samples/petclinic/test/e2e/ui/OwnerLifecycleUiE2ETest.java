@@ -3,6 +3,7 @@ package org.springframework.samples.petclinic.test.e2e.ui;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
+import io.qameta.allure.Issue;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
@@ -38,6 +39,7 @@ public class OwnerLifecycleUiE2ETest extends BaseUiE2ETest {
     @Test
     @Story("Complete user flow: Owner -> Pet -> Visit with SQL verification")
     @Severity(SeverityLevel.CRITICAL)
+    @Issue("https://github.com/igreukrnet/petclinic/issues/1")
     @DisplayName("Issue #1: create owner via UI, add pet, add visit, and verify data consistency directly in MySQL via JDBI")
     @Description("End-to-end user scenario testing Vue.js UI forms, routing, gateway aggregation and database state")
     void shouldCompleteFullOwnerPetVisitLifecycleViaUiAndVerifyInDatabase() {

@@ -2,6 +2,7 @@ package org.springframework.samples.petclinic.test.component.visits;
 
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
+import io.qameta.allure.Issue;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -159,6 +160,7 @@ class VisitsServiceComponentTest extends BaseVisitsTest {
 
     @Tag("known-defect")
     @Test
+    @Issue("https://github.com/igreukrnet/petclinic/issues/4")
     @DisplayName("Issue #4: a visit for a missing pet is rejected with 404 (the service answers 500)")
     void visitForMissingPetIsNotFound() {
         given(service).body(Map.of("date", "2024-05-06", "description", "x"))

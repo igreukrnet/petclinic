@@ -2,6 +2,7 @@ package org.springframework.samples.petclinic.test.e2e.ui;
 
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
+import io.qameta.allure.Issue;
 import io.qameta.allure.Story;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -189,6 +190,7 @@ class FormValidationUiE2ETest extends BaseUiE2ETest {
     @Tag("known-defect")
     @Test
     @Story("Add visit")
+    @Issue("https://github.com/igreukrnet/petclinic/issues/1")
     @DisplayName("Issue #1: a visit without a description is not submitted (the form cannot be reached: the chat box covers the Add Visit link)")
     void visitWithoutDescriptionIsNotSubmitted() {
         int ownerId = createOwnerViaApi(TestDataGenerator.generateOwnerRequest());
@@ -206,6 +208,7 @@ class FormValidationUiE2ETest extends BaseUiE2ETest {
     @Tag("known-defect")
     @Test
     @Story("Add visit")
+    @Issue("https://github.com/igreukrnet/petclinic/issues/1")
     @DisplayName("Issue #1: a visit without a date is not submitted (the form cannot be reached: the chat box covers the Add Visit link)")
     void visitWithoutDateIsNotSubmitted() {
         int ownerId = createOwnerViaApi(TestDataGenerator.generateOwnerRequest());

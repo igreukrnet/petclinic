@@ -3,6 +3,7 @@ package org.springframework.samples.petclinic.test.component.gateway;
 import com.github.tomakehurst.wiremock.http.Fault;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
+import io.qameta.allure.Issue;
 import io.restassured.specification.RequestSpecification;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -109,6 +110,7 @@ class GatewayCircuitBreakerComponentTest extends BaseGatewayTest {
 
     @Tag("known-defect")
     @Test
+    @Issue("https://github.com/igreukrnet/petclinic/issues/9")
     @DisplayName("Issue #9: failures of customers-service do not break vets-service (the gateway uses one circuit for all services)")
     void circuitIsPerService() {
         customers.stubFor(get(urlEqualTo("/owners/1")).willReturn(aResponse().withFault(Fault.CONNECTION_RESET_BY_PEER)));
@@ -120,6 +122,7 @@ class GatewayCircuitBreakerComponentTest extends BaseGatewayTest {
 
     @Tag("known-defect")
     @Test
+    @Issue("https://github.com/igreukrnet/petclinic/issues/10")
     @DisplayName("Issue #10: 500 answers of the downstream service count as failures and open the circuit (the gateway counts only exceptions)")
     void serverErrorsOpenTheCircuit() {
         customers.stubFor(get(urlEqualTo("/owners/1")).willReturn(aResponse().withStatus(500)));

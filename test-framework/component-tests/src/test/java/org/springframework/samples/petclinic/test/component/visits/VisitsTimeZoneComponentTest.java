@@ -2,6 +2,7 @@ package org.springframework.samples.petclinic.test.component.visits;
 
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
+import io.qameta.allure.Issue;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -25,6 +26,7 @@ class VisitsTimeZoneComponentTest extends BaseVisitsTest {
 
     @Tag("known-defect")
     @Test
+    @Issue("https://github.com/igreukrnet/petclinic/issues/14")
     @DisplayName("Issue #14: the date of a stored visit does not depend on the server time zone (it shifts one day back in Europe/Kyiv)")
     void visitDateDoesNotDependOnServerTimeZone() {
         // Seed visit 1: pet 7, 2010-03-04.

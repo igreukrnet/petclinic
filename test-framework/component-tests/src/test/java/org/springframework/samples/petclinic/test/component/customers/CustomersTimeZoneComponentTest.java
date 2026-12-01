@@ -2,6 +2,7 @@ package org.springframework.samples.petclinic.test.component.customers;
 
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
+import io.qameta.allure.Issue;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -40,6 +41,7 @@ class CustomersTimeZoneComponentTest extends BaseComponentTest {
 
     @Tag("known-defect")
     @Test
+    @Issue("https://github.com/igreukrnet/petclinic/issues/3")
     @DisplayName("Issue #3: the pet birth date does not depend on the server time zone (it shifts one day back in Europe/Kyiv)")
     void petBirthDateDoesNotDependOnServerTimeZone() {
         int ownerId = database.owners().insert(TestDataGenerator.generateOwnerRequest());

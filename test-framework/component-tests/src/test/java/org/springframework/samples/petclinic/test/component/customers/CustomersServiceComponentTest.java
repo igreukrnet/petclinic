@@ -2,6 +2,7 @@ package org.springframework.samples.petclinic.test.component.customers;
 
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
+import io.qameta.allure.Issue;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -291,6 +292,7 @@ class CustomersServiceComponentTest extends BaseComponentTest {
 
     @Tag("known-defect")
     @Test
+    @Issue("https://github.com/igreukrnet/petclinic/issues/5")
     @DisplayName("Issue #5: a pet with an unknown type is rejected with 400 (the service answers 500)")
     void unknownPetTypeIsRejected() {
         int ownerId = newOwnerId();
@@ -303,6 +305,7 @@ class CustomersServiceComponentTest extends BaseComponentTest {
 
     @Tag("known-defect")
     @Test
+    @Issue("https://github.com/igreukrnet/petclinic/issues/3")
     @DisplayName("Issue #3: the pet birth date is returned as yyyy-MM-dd, like visit dates (the service returns a UTC date-time)")
     void petBirthDateFormatIsPlainDate() {
         int ownerId = newOwnerId();

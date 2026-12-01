@@ -4,6 +4,7 @@ import com.github.tomakehurst.wiremock.http.Fault;
 import com.github.tomakehurst.wiremock.stubbing.Scenario;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
+import io.qameta.allure.Issue;
 import io.restassured.specification.RequestSpecification;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
@@ -189,6 +190,7 @@ class GatewayComponentTest extends BaseGatewayTest {
 
     @Tag("known-defect")
     @Test
+    @Issue("https://github.com/igreukrnet/petclinic/issues/6")
     @DisplayName("Issue #6: a POST is not retried: a 503 from the downstream service must not create the owner twice")
     void postIsNotRetried() {
         customers.stubFor(post(urlEqualTo("/owners")).inScenario("retry").whenScenarioStateIs(Scenario.STARTED)
@@ -203,6 +205,7 @@ class GatewayComponentTest extends BaseGatewayTest {
 
     @Tag("known-defect")
     @Test
+    @Issue("https://github.com/igreukrnet/petclinic/issues/7")
     @DisplayName("Issue #7: a 500 from the downstream service is a failure and gives 503 from the gateway (the gateway passes the 500 on)")
     void downstreamServerErrorGivesServiceUnavailable() {
         customers.stubFor(get(urlEqualTo("/owners/1")).willReturn(aResponse().withStatus(500).withBody("boom")));
@@ -212,6 +215,7 @@ class GatewayComponentTest extends BaseGatewayTest {
 
     @Tag("known-defect")
     @Test
+    @Issue("https://github.com/igreukrnet/petclinic/issues/8")
     @DisplayName("Issue #8: a slow downstream service gives 503 after about 3 seconds (the gateway has no timeout and waits for the answer)")
     void slowDownstreamTimesOut() {
         customers.stubFor(get(urlEqualTo("/owners/1")).willReturn(okJson(OWNER_WITH_TWO_PETS).withFixedDelay(6000)));
@@ -234,6 +238,7 @@ class GatewayComponentTest extends BaseGatewayTest {
     @Tag("negative")
     @Tag("known-defect")
     @Test
+    @Issue("https://github.com/igreukrnet/petclinic/issues/12")
     @DisplayName("Issue #12: aggregate, a missing owner is 404 (the gateway answers 500)")
     void aggregateMissingOwnerIsNotFound() {
         customers.stubFor(get(urlEqualTo("/owners/99999")).willReturn(aResponse().withStatus(404)));
@@ -244,6 +249,7 @@ class GatewayComponentTest extends BaseGatewayTest {
     @Tag("negative")
     @Tag("known-defect")
     @Test
+    @Issue("https://github.com/igreukrnet/petclinic/issues/11")
     @DisplayName("Issue #11: aggregate, when customers-service is down the answer is 503, because the owner is the required part (the gateway answers 500)")
     void aggregateWithoutCustomersIsUnavailable() {
         customers.stubFor(get(urlEqualTo("/owners/1")).willReturn(aResponse().withFault(Fault.CONNECTION_RESET_BY_PEER)));
