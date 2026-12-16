@@ -3,6 +3,7 @@ package org.springframework.samples.petclinic.test.component.visits;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Issue;
+import io.restassured.response.ValidatableResponse;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -67,14 +68,17 @@ class VisitsServiceComponentTest extends BaseVisitsTest {
     @Test
     @DisplayName("POST creates the visit for the pet in the path and stores it in the database")
     void createVisitStoresRow() {
-        int id = given(service).body(Map.of("date", "2024-05-06", "description", "annual checkup"))
+        ValidatableResponse created = given(service)
+            .body(Map.of("date", "2024-05-06", "description", "annual checkup"))
             .post("/owners/1/pets/{petId}/visits", PET_WITHOUT_VISITS)
-            .then().statusCode(201)
-            .body("petId", equalTo(PET_WITHOUT_VISITS))
-            .body("date", equalTo("2024-05-06"))
-            .body("description", equalTo("annual checkup"))
-            .extract().path("id");
+            .then().statusCode(201);
+        // Remember the row before the body is checked: a failed check must not leave it for the next tests.
+        int id = created.extract().path("id");
         createdVisitIds.add(id);
+
+        created.body("petId", equalTo(PET_WITHOUT_VISITS))
+            .body("date", equalTo("2024-05-06"))
+            .body("description", equalTo("annual checkup"));
 
         VisitDto row = database.visits().findById(id).orElseThrow();
         assertThat(row.petId()).isEqualTo(PET_WITHOUT_VISITS);
