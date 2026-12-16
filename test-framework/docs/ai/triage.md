@@ -114,3 +114,7 @@ Check the issue. If it is fixed, remove `known-defect`, the `Issue #N:` prefix a
 Open with what is stuck or skipped (A08). Then, for each failure: classification, evidence, the change made or the
 issue draft, and the result of the rerun. End with the result of the full `!known-defect` run, and the list of
 changed files. Do not commit unless asked (A07).
+
+Changes beyond the direct cause go under their own heading, "Additional changes", each with the reason and the
+evidence (A06). Never fold them into the description of the fix. When the flaw may exist elsewhere, say how the other
+tests were checked (the search used) and which ones are affected.

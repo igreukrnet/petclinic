@@ -34,7 +34,8 @@ procedure, the decision tree and the report format are in `test-framework/docs/a
 6. **Finish with a clean run** of the scope with `-Dgroups=!known-defect`, and read the summary again. It must show
    no new failures. If it does not, say what is left and why.
 7. **Report** as in `triage.md`, section 5: stuck or skipped first, then each failure with class, evidence, action
-   and rerun result, then the changed files. Do not commit unless asked (A07).
+   and rerun result, then the changed files. Anything beyond the direct cause goes under its own heading,
+   "Additional changes", with the reason (A06). Do not commit unless asked (A07).
 
 Never: change `app/`, bend an expectation to the current behaviour, add retries, sleeps, `@Disabled`, forced clicks
 or swallowed exceptions to get green (A01 to A03).

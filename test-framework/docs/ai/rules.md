@@ -67,6 +67,6 @@ When these disagree or say nothing, the behaviour is undefined: ask the user, do
 | A03 | Never hide a failure: no `try/catch`, retry loops, forced clicks, scripts, sleeps or `@Disabled` to make a test pass. |
 | A04 | A confirmed application defect becomes a `known-defect` test with an issue. The agent writes the issue text; the user approves creating it. Never invent an issue number. |
 | A05 | At most 3 fix attempts for one test. After that, stop and report what was tried and what is known. |
-| A06 | Fix only what the evidence points at. Do not refactor, rename or reformat code that is not part of the failure. |
+| A06 | Fix only what the evidence points at. Do not refactor, rename or reformat code that is not part of the failure. A change beyond the direct cause (a second weakness found on the way, the same flaw in another test) is allowed only when it is reported under its own heading with the reason, and it goes in its own commit. |
 | A07 | Do not commit, push, or create issues and pull requests unless the user asks. Never commit keys or passwords. |
 | A08 | Report honestly: a skipped step, a test that was not run, a guess. Say it in the first lines of the report. |
