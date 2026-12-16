@@ -168,6 +168,20 @@ class CustomersServiceComponentTest extends BaseComponentTest {
         given(service).get("/owners/{id}", 99999).then().statusCode(404);
     }
 
+    @Tag("negative")
+    @Test
+    @DisplayName("PUT /owners/{id} for a missing owner returns 404 and creates no row")
+    void updateOfMissingOwnerIsNotFound() {
+        long before = database.owners().count();
+        OwnerRequest update = TestDataGenerator.generateOwnerRequest();
+
+        given(service).body(update).put("/owners/{id}", 99999).then().statusCode(404);
+
+        assertThat(database.owners().findById(99999)).isEmpty();
+        assertThat(database.owners().findByTelephone(update.telephone())).isEmpty();
+        assertThat(database.owners().count()).isEqualTo(before);
+    }
+
     private int newOwnerId() {
         int id = database.owners().insert(TestDataGenerator.generateOwnerRequest());
         createdOwnerIds.add(id);
