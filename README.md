@@ -64,11 +64,15 @@ The first E2E run needs the Playwright browser:
 
 More detail on commands, the stack and its startup quirks is in [`CLAUDE.md`](CLAUDE.md).
 
+## Working with an AI agent
+
+Tests are written and repaired by an AI agent under rules that code checks: rules with ids, a static checker that runs after every edit and in CI, a compact Allure failure report, and a triage procedure that sends a real application defect to a `known-defect` test with an issue instead of bending the test. See [`test-framework/docs/ai/`](test-framework/docs/ai/README.md).
+
 ## CI
 
 | Workflow | When | What it does |
 |---|---|---|
-| Fast Checks | Every push and pull request | Unit tests, component tests (without `known-defect`), Allure report as an artifact. |
+| Fast Checks | Every push and pull request | Test rules check (`tools/check_rules.py`) and the tests of the checkers, unit tests, component tests (without `known-defect`), Allure report as an artifact. |
 | E2E Tests & Report | Nightly and on demand | Starts the stack and fails early if it is not ready; runs the E2E tests (must be green); runs the `known-defect` tests as an informational step; publishes the Allure report. |
 | Terraform Validation | Changes in `terraform/` | `fmt`, `validate`, `tflint`. |
 

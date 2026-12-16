@@ -101,9 +101,18 @@ All base classes use `@TestInstance(PER_CLASS)` and register `AiFailureTriageExt
 - Reach pages by clicks, as a user does: `BasePage.clickNavigation` and links on the pages. Do not call the Vue router from a script and do not load deep links: the gateway answers them with 404, which is an application defect (see the defect table in `README.md`).
 - Page objects do not change test data (no stripping or reformatting of values before typing).
 
+## AI workflow (writing and repairing tests)
+
+The rules for tests have ids and live in `test-framework/docs/ai/` (`rules.md`, `test-writing.md`, `triage.md`; overview in `README.md`). Read them before you write or repair a test.
+
+- `python test-framework/tools/check_rules.py` is the static check of the `R` rules. A hook runs it after every edit of a Java file (`.claude/settings.json`), and Fast Checks runs it. Fix the code; a `// rules:allow Rnn: reason` comment is for code that is right and a rule that does not fit.
+- `python test-framework/tools/allure_summary.py` prints the latest Allure results as a compact failure report with evidence, a hint about the cause and a rerun command. Use it instead of reading the HTML report. Delete `test-framework/target/allure-results` before a full run, or old results stay in it.
+- Skills: `/write-test` (write, check, run, review) and `/run-and-triage` (run, classify, repair).
+- Limits (the `A` rules): never change `app/`; never bend an expectation to the current behaviour; never hide a failure with a retry, sleep, forced click, swallowed exception or `@Disabled`; a confirmed defect becomes a `known-defect` test and an issue that the user creates; at most 3 fix attempts per test.
+
 ## Known failing tests
 
-Every test of a confirmed application defect has the `known-defect` tag and `Issue #N` in its display name. A run with `-Dgroups=!known-defect` must be fully green; a red test there is a new problem.
+Every test of a confirmed application defect has the `known-defect` tag, `@Issue` with the issue URL, and `Issue #N:` at the start of its display name (rule R06, checked by `tools/check_rules.py`). A run with `-Dgroups=!known-defect` must be fully green; a red test there is a new problem.
 
 - `OwnerLifecycleUiE2ETest` and the two visit tests of `FormValidationUiE2ETest` fail on the Add Visit click. The floating `.chatbox` intercepts pointer events on the owner details page (https://github.com/igreukrnet/petclinic/issues/1), and that link is the only way to the visit form. Do not work around it in the tests.
 - `KnownDefectsE2ETest` fails on purpose. A visit to a missing pet gives 500 instead of 404 (issue #4), and a pet with an unknown type gives 500 instead of 400 (issue #5). Do not change the expected status to match the current behaviour.

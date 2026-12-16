@@ -66,3 +66,7 @@ AUDIT_REPORT.md
 .kiro/
 test-framework/HANDOFF.md
 test-framework/NEXT_SESSION_PROMPT.md
+
+# Python bytecode (test-framework/tools)
+__pycache__/
+*.pyc
