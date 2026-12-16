@@ -3,6 +3,7 @@ package org.springframework.samples.petclinic.test.component.customers;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Issue;
+import io.restassured.response.ValidatableResponse;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -76,12 +77,14 @@ class CustomersServiceComponentTest extends BaseComponentTest {
     void createOwnerStoresRow() {
         OwnerRequest request = TestDataGenerator.generateOwnerRequest();
 
-        int id = given(service).body(request).post("/owners")
-            .then().statusCode(201)
-            .body("firstName", equalTo(request.firstName()))
-            .body("telephone", equalTo(request.telephone()))
-            .extract().path("id");
+        ValidatableResponse created = given(service).body(request).post("/owners")
+            .then().statusCode(201);
+        // Remember the row before the body is checked: a failed check must not leave it behind.
+        int id = created.extract().path("id");
         createdOwnerIds.add(id);
+
+        created.body("firstName", equalTo(request.firstName()))
+            .body("telephone", equalTo(request.telephone()));
 
         OwnerDto row = database.owners().findById(id).orElseThrow();
         assertThat(row.firstName()).isEqualTo(request.firstName());
